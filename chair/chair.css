@@ -1,0 +1,27 @@
+/* Live chair sequence. Layout only; type and color live in css/site.css. */
+html.chair-live #opening { height: 320svh; }
+html.chair-live #stage { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); display: block; overflow: hidden; }
+html.chair-live #shop,
+html.chair-live #shop-dim,
+html.chair-live #shade,
+html.chair-live #chair-canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+html.chair-live #shop,
+html.chair-live #shop-dim { object-fit: cover; will-change: transform; }
+html.chair-live #shop-dim { opacity: 0; }
+html.chair-live #chair-canvas { pointer-events: none; }
+html.chair-live #chair-still { position: absolute; max-width: none; object-fit: contain; opacity: 0; pointer-events: none; }
+html.chair-live #client { display: block; position: absolute; max-width: none; opacity: 0; pointer-events: none; }
+html.chair-live #hero { position: absolute; left: var(--edge); bottom: 9%; max-width: 44vw; }
+html.chair-live #services-panel { position: absolute; left: var(--edge); top: 50%; width: min(540px, 42vw); transform: translateY(-50%); opacity: 0; pointer-events: none; }
+@media (max-height: 520px) {
+  html.chair-live #hero { bottom: 6%; }
+}
+@media (max-width: 699px) {
+  html.chair-live #hero { bottom: calc(var(--bookbar-h) + 28px); max-width: 88vw; }
+  /* Low and tight, so the client in the chair fits above the list. */
+  html.chair-live #services-panel { top: auto; bottom: calc(var(--bookbar-h) + 10px); width: 88vw; transform: none; }
+  html.chair-live #services-panel h2 { margin-bottom: .5rem; font-size: min(2.5rem, 12vw); }
+  html.chair-live #services-panel li { padding: .35rem 0; }
+  html.chair-live #services-panel .fine { padding-top: .5rem; }
+  html.chair-live #services-panel .links { margin-top: 0; }
+}
